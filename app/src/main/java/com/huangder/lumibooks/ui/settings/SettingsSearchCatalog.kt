@@ -201,6 +201,11 @@ internal fun settingsSearchCatalog(
         R.string.category_webdav, "webdav", Icon.Services, Tile.Cyan, "webdav | yun tong bu", services,
         aliases = listOf("WebDAV", "同步", "Sync")
     )
+    page(
+        R.string.category_lan_sync, LAN_SYNC_CATEGORY, Icon.Services, Tile.Cyan,
+        "ju yu wang | lan | wifi | shu ji feng mian tong bu", services,
+        aliases = listOf("LAN", "局域网", "WiFi", "传书")
+    )
     val webdavConfig = page(R.string.webdav_configure, "webdav_config", Icon.Services, Tile.Cyan, "webdav pei zhi", webdav)
     webdavConfig.row(R.string.webdav_server_url_label, "fu wu qi di zhi")
     webdavConfig.row(R.string.webdav_username_label, "webdav yong hu ming")

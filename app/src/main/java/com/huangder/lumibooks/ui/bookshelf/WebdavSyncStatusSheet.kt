@@ -72,6 +72,7 @@ internal fun WebdavSyncStatusSheet(
     viewModel: HomeViewModel,
     onDismiss: () -> Unit,
     onOpenLogs: () -> Unit,
+    onOpenLanSync: () -> Unit = {},
     onOpenSettings: () -> Unit
 ) {
     val status by viewModel.webdavSyncStatus.collectAsStateWithLifecycle()
@@ -194,6 +195,12 @@ internal fun WebdavSyncStatusSheet(
                     )
                     GroupedRowDivider()
                 }
+                LumiActionRow(
+                    title = stringResource(R.string.category_lan_sync),
+                    icon = AppIcons.ArrowsLeftRight,
+                    onClick = onOpenLanSync
+                )
+                GroupedRowDivider()
                 LumiActionRow(
                     title = stringResource(R.string.webdav_status_view_logs),
                     icon = AppIcons.FileText,

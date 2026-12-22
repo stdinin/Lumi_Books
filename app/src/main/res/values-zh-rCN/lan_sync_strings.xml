@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_lan_sync">局域网同步（书籍与封面）</string>
+    <string name="title_lan_sync">局域网同步</string>
+    <string name="lan_sync_subtitle">在同一 Wi-Fi 下直接互传书籍原文件与高清封面，零云端流量；配合 WebDAV 同步阅读进度、书签与笔记。</string>
+
+    <string name="webdav_sync_content_covers">书籍与文件夹封面</string>
+    <string name="webdav_sync_content_covers_description">通过 WebDAV 同步封面图片；关闭后改由局域网同步，可大幅节省坚果云流量</string>
+    <string name="webdav_hybrid_card_title">省流量混合同步（推荐坚果云）</string>
+    <string name="webdav_hybrid_card_body">WebDAV 仅同步阅读进度、书签与笔记，书籍和封面改走局域网高速直传，避免触发云盘流量与频率限制。</string>
+    <string name="webdav_hybrid_apply_button">一键切换 WebDAV 为省流量模式</string>
+    <string name="webdav_hybrid_active_badge">已启用省流量模式：WebDAV 仅同步轻量进度与标注</string>
+    <string name="webdav_hybrid_applied_toast">已关闭 WebDAV 书籍与封面上传，仅同步阅读进度与标注</string>
+    <string name="webdav_open_lan_sync">打开局域网同步（书籍与封面）</string>
+
+    <string name="lan_sync_tab_host">共享本机书库</string>
+    <string name="lan_sync_tab_connect">连接设备同步</string>
+
+    <string name="lan_sync_host_title">本机局域网服务</string>
+    <string name="lan_sync_host_stopped">未启动，开启后可供同局域网的其他 Lumi 设备发现并双向同步书籍与封面。</string>
+    <string name="lan_sync_host_starting">正在扫描书库并启动服务…</string>
+    <string name="lan_sync_host_running">服务运行中（已索引 %1$d 本本地书籍）</string>
+    <string name="lan_sync_host_start">开启局域网共享</string>
+    <string name="lan_sync_host_stop">停止共享</string>
+    <string name="lan_sync_host_address_label">本机地址（点击复制）</string>
+    <string name="lan_sync_host_no_wifi">未检测到局域网 IP，请确认已连接 Wi-Fi 或开启热点</string>
+    <string name="lan_sync_host_pin_label">配对码（PIN）</string>
+    <string name="lan_sync_host_pin_refresh">刷新配对码</string>
+    <string name="lan_sync_host_connected_peer">已连接设备：%1$s</string>
+    <string name="lan_sync_host_copied">已复制地址：%1$s</string>
+    <string name="lan_sync_server_start_failed">启动局域网服务失败</string>
+
+    <string name="lan_sync_direction_label">同步方向</string>
+    <string name="lan_sync_direction_bidirectional">双向同步</string>
+    <string name="lan_sync_direction_pull">仅接收</string>
+    <string name="lan_sync_direction_push">仅发送</string>
+
+    <string name="lan_sync_discovered_title">附近 Lumi 设备</string>
+    <string name="lan_sync_discovered_empty">正在同一局域网内搜索已开启共享的设备… 若路由器屏蔽广播，可直接在下方输入 IP:端口。</string>
+    <string name="lan_sync_rescan">重新扫描</string>
+
+    <string name="lan_sync_endpoint_label">对方设备地址（IP:端口）</string>
+    <string name="lan_sync_endpoint_hint">例如 192.168.1.23:48321</string>
+    <string name="lan_sync_pin_input_label">对方 6 位配对码</string>
+    <string name="lan_sync_pin_input_hint">输入对方屏幕上的 6 位数字</string>
+    <string name="lan_sync_auto_webdav_title">同步后自动刷新 WebDAV 进度与标注</string>
+    <string name="lan_sync_auto_webdav_desc">接收新书后自动触发一次 WebDAV 同步，立即拉取云端阅读进度与笔记</string>
+    <string name="lan_sync_start_button">开始局域网同步</string>
+    <string name="lan_sync_cancel_button">取消同步</string>
+    <string name="lan_sync_connecting">正在连接设备并校验配对码…</string>
+    <string name="lan_sync_progress">正在传输：%1$s（%2$d/%3$d · %4$s）</string>
+    <string name="lan_sync_invalid_endpoint">请输入有效的局域网地址（格式：IP:端口）</string>
+    <string name="lan_sync_invalid_pin">请输入对方显示的 6 位配对码</string>
+    <string name="lan_sync_error_wrong_pin">配对码错误，请核对对方设备上的 6 位数字</string>
+    <string name="lan_sync_error_pin_locked">配对码连续输错次数过多，请等待 30 秒后重试</string>
+    <string name="lan_sync_failed_generic">局域网同步失败，请确认两台设备在同一 Wi-Fi 下</string>
+    <string name="lan_sync_result_up_to_date">与 %1$s 的书籍与封面已全部一致</string>
+    <string name="lan_sync_result_summary">与 %1$s 同步完成：接收 %2$d 本、发送 %3$d 本、封面 %4$d 张（失败 %5$d）</string>
+</resources>

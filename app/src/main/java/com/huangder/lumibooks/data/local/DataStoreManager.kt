@@ -651,6 +651,8 @@ class DataStoreManager @Inject constructor(
         private val WEBDAV_SYNC_MODE = stringPreferencesKey("webdav_sync_mode")
         private val WEBDAV_SYNCED_BOOK_IDS = stringPreferencesKey("webdav_synced_book_ids")
         private val WEBDAV_SYNC_BOOK_FILES = booleanPreferencesKey("webdav_sync_book_files")
+        private val WEBDAV_SYNC_BOOK_COVERS = booleanPreferencesKey("webdav_sync_book_covers")
+        private val LAN_SYNC_LAST_PEER = stringPreferencesKey("lan_sync_last_peer")
         private val WEBDAV_SYNC_READING_RECORDS = booleanPreferencesKey("webdav_sync_reading_records")
         private val WEBDAV_SYNC_BOOKMARKS = booleanPreferencesKey("webdav_sync_bookmarks")
         private val WEBDAV_SYNC_NOTES = booleanPreferencesKey("webdav_sync_notes")
@@ -1632,6 +1634,7 @@ class DataStoreManager @Inject constructor(
             lastSyncTime = preferences[WEBDAV_LAST_SYNC_TIME] ?: 0L,
             syncMode = preferences[WEBDAV_SYNC_MODE] ?: "auto",
             syncBookFiles = preferences[WEBDAV_SYNC_BOOK_FILES] ?: true,
+            syncBookCovers = preferences[WEBDAV_SYNC_BOOK_COVERS] ?: true,
             syncProfileAndSettings = preferences[WEBDAV_SYNC_PROFILE_SETTINGS] ?: true,
             syncLibraryOrganization = preferences[WEBDAV_SYNC_LIBRARY_ORGANIZATION] ?: true,
             syncReadingData = preferences[WEBDAV_SYNC_READING_DATA]
@@ -1646,6 +1649,10 @@ class DataStoreManager @Inject constructor(
         val raw = preferences[WEBDAV_SYNCED_BOOK_IDS] ?: ""
         if (raw.isBlank()) emptySet()
         else raw.split(",").toSet()
+    }
+
+    val lanSyncLastPeer: Flow<String> = context.dataStore.data.map { preferences ->
+        preferences[LAN_SYNC_LAST_PEER] ?: ""
     }
 
     override fun externalTtsResumePosition(bookId: String): Flow<ExternalTtsResumePosition?> =
@@ -3605,6 +3612,7 @@ class DataStoreManager @Inject constructor(
             preferences[WEBDAV_LAST_SYNC_TIME] = normalized.lastSyncTime
             preferences[WEBDAV_SYNC_MODE] = normalized.syncMode
             preferences[WEBDAV_SYNC_BOOK_FILES] = normalized.syncBookFiles
+            preferences[WEBDAV_SYNC_BOOK_COVERS] = normalized.syncBookCovers
             preferences[WEBDAV_SYNC_PROFILE_SETTINGS] = normalized.syncProfileAndSettings
             preferences[WEBDAV_SYNC_LIBRARY_ORGANIZATION] = normalized.syncLibraryOrganization
             preferences[WEBDAV_SYNC_READING_DATA] = normalized.syncReadingData
@@ -3616,12 +3624,21 @@ class DataStoreManager @Inject constructor(
         context.dataStore.edit { preferences ->
             val key = when (content) {
                 WebdavSyncContent.BOOK_FILES -> WEBDAV_SYNC_BOOK_FILES
+                WebdavSyncContent.BOOK_COVERS -> WEBDAV_SYNC_BOOK_COVERS
                 WebdavSyncContent.PROFILE_AND_SETTINGS -> WEBDAV_SYNC_PROFILE_SETTINGS
                 WebdavSyncContent.LIBRARY_ORGANIZATION -> WEBDAV_SYNC_LIBRARY_ORGANIZATION
                 WebdavSyncContent.READING_DATA -> WEBDAV_SYNC_READING_DATA
                 WebdavSyncContent.READING_PROGRESS_ONLY -> WEBDAV_SYNC_READING_PROGRESS_ONLY
             }
             preferences[key] = enabled
+        }
+    }
+
+    suspend fun saveLanSyncLastPeer(address: String) {
+        context.dataStore.edit { preferences ->
+            val normalized = address.trim()
+            if (normalized.isEmpty()) preferences.remove(LAN_SYNC_LAST_PEER)
+            else preferences[LAN_SYNC_LAST_PEER] = normalized
         }
     }
 

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_lan_sync">LAN Sync (Books &amp; Covers)</string>
+    <string name="title_lan_sync">LAN Sync</string>
+    <string name="lan_sync_subtitle">Transfer full book files and covers directly over local Wi-Fi with zero cloud traffic, while keeping reading progress and annotations on WebDAV.</string>
+
+    <string name="webdav_sync_content_covers">Book &amp; folder covers</string>
+    <string name="webdav_sync_content_covers_description">Sync cover images over WebDAV; turn off to sync covers over LAN and save WebDAV traffic</string>
+    <string name="webdav_hybrid_card_title">Traffic-Saving Hybrid Sync</string>
+    <string name="webdav_hybrid_card_body">Keep reading progress, bookmarks, and notes on WebDAV while syncing heavy books and covers over local Wi-Fi to avoid cloud traffic and rate limits.</string>
+    <string name="webdav_hybrid_apply_button">Switch WebDAV to Progress &amp; Notes Only</string>
+    <string name="webdav_hybrid_active_badge">Hybrid mode active: WebDAV syncs lightweight progress &amp; annotations only</string>
+    <string name="webdav_hybrid_applied_toast">WebDAV book &amp; cover uploads disabled; progress &amp; annotations enabled</string>
+    <string name="webdav_open_lan_sync">Open LAN Sync (Books &amp; Covers)</string>
+
+    <string name="lan_sync_tab_host">Share This Device</string>
+    <string name="lan_sync_tab_connect">Connect &amp; Sync</string>
+
+    <string name="lan_sync_host_title">Local LAN Server</string>
+    <string name="lan_sync_host_stopped">Stopped. Start sharing so another Lumi device on the same Wi-Fi can discover and sync books and covers.</string>
+    <string name="lan_sync_host_starting">Indexing local library and starting server…</string>
+    <string name="lan_sync_host_running">Running (%1$d local books indexed)</string>
+    <string name="lan_sync_host_start">Start LAN Sharing</string>
+    <string name="lan_sync_host_stop">Stop Sharing</string>
+    <string name="lan_sync_host_address_label">Device address (tap to copy)</string>
+    <string name="lan_sync_host_no_wifi">No local IPv4 address found. Connect to Wi-Fi or enable hotspot.</string>
+    <string name="lan_sync_host_pin_label">Pairing PIN</string>
+    <string name="lan_sync_host_pin_refresh">Refresh PIN</string>
+    <string name="lan_sync_host_connected_peer">Connected peer: %1$s</string>
+    <string name="lan_sync_host_copied">Copied address: %1$s</string>
+    <string name="lan_sync_server_start_failed">Failed to start LAN sync server</string>
+
+    <string name="lan_sync_direction_label">Sync direction</string>
+    <string name="lan_sync_direction_bidirectional">Two-way</string>
+    <string name="lan_sync_direction_pull">Receive only</string>
+    <string name="lan_sync_direction_push">Send only</string>
+
+    <string name="lan_sync_discovered_title">Nearby Lumi Devices</string>
+    <string name="lan_sync_discovered_empty">Searching for sharing Lumi devices on the same Wi-Fi… Enter IP:port below if your router blocks mDNS.</string>
+    <string name="lan_sync_rescan">Rescan</string>
+
+    <string name="lan_sync_endpoint_label">Peer address (IP:port)</string>
+    <string name="lan_sync_endpoint_hint">e.g. 192.168.1.23:48321</string>
+    <string name="lan_sync_pin_input_label">6-digit pairing PIN</string>
+    <string name="lan_sync_pin_input_hint">Enter the 6 digits shown on the peer</string>
+    <string name="lan_sync_auto_webdav_title">Sync WebDAV progress &amp; notes after LAN sync</string>
+    <string name="lan_sync_auto_webdav_desc">Automatically trigger WebDAV sync after receiving books to fetch cloud reading progress and annotations</string>
+    <string name="lan_sync_start_button">Start LAN Sync</string>
+    <string name="lan_sync_cancel_button">Cancel Sync</string>
+    <string name="lan_sync_connecting">Connecting to peer and verifying PIN…</string>
+    <string name="lan_sync_progress">Transferring: %1$s (%2$d/%3$d · %4$s)</string>
+    <string name="lan_sync_invalid_endpoint">Enter a valid local address (format: IP:port)</string>
+    <string name="lan_sync_invalid_pin">Enter the 6-digit pairing PIN shown on the peer</string>
+    <string name="lan_sync_error_wrong_pin">Incorrect PIN. Check the 6-digit code on the peer device.</string>
+    <string name="lan_sync_error_pin_locked">Too many wrong PIN attempts. Wait 30 seconds and try again.</string>
+    <string name="lan_sync_failed_generic">LAN sync failed. Make sure both devices are on the same Wi-Fi.</string>
+    <string name="lan_sync_result_up_to_date">Books and covers are already up to date with %1$s</string>
+    <string name="lan_sync_result_summary">Synced with %1$s: received %2$d, sent %3$d, covers %4$d (failed %5$d)</string>
+</resources>

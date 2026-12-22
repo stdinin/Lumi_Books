@@ -393,6 +393,14 @@ fun ThirdPartyServicesDetail() {
         }
         SettingsGroupDivider()
         CategoryItem(
+            icon = AppIcons.ArrowsLeftRight,
+            label = stringResource(R.string.category_lan_sync),
+            grouped = true
+        ) {
+            context.startActivity(Intent(context, DetailActivity::class.java).putExtra("category", LAN_SYNC_CATEGORY))
+        }
+        SettingsGroupDivider()
+        CategoryItem(
             icon = AppIcons.Globe,
             label = stringResource(R.string.remote_library_opds_title),
             grouped = true

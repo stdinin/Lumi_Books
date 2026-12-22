@@ -1606,6 +1606,15 @@ fun BookshelfScreen(
                         )
                     )
                 },
+                onOpenLanSync = {
+                    showSyncStatusSheet = false
+                    sheetContext.startActivity(
+                        com.huangder.lumibooks.ui.settings.DetailActivity.createIntent(
+                            sheetContext,
+                            com.huangder.lumibooks.ui.settings.LAN_SYNC_CATEGORY
+                        )
+                    )
+                },
                 onOpenSettings = {
                     showSyncStatusSheet = false
                     sheetContext.startActivity(

@@ -69,6 +69,7 @@ fun WebdavSettingsDetail(
     viewModel: SettingsViewModel,
     requestLocalNetworkPermission: RequestLocalNetworkPermission,
     onOpenLogs: () -> Unit = {},
+    onOpenLanSync: () -> Unit = {},
     onConfigure: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -108,6 +109,12 @@ fun WebdavSettingsDetail(
                 WebdavSyncModeSelector(
                     selectedMode = config.syncMode,
                     onModeChange = { viewModel.saveWebdavSyncMode(it) }
+                )
+                com.huangder.lumibooks.ui.components.GroupedRowDivider(startInset = 0.dp)
+                WebdavHybridSyncCard(
+                    isHybridActive = config.isHybridLightweightMode,
+                    onApplyHybrid = viewModel::applyHybridWebdavProfile,
+                    onOpenLanSync = onOpenLanSync
                 )
                 com.huangder.lumibooks.ui.components.GroupedRowDivider(startInset = 0.dp)
                 WebdavSyncContentSelector(
@@ -219,6 +226,7 @@ fun WebdavConfigurationDetail(
             lastSyncTime = currentConfig.lastSyncTime,
             syncMode = currentConfig.syncMode,
             syncBookFiles = currentConfig.syncBookFiles,
+            syncBookCovers = currentConfig.syncBookCovers,
             syncProfileAndSettings = currentConfig.syncProfileAndSettings,
             syncLibraryOrganization = currentConfig.syncLibraryOrganization,
             syncReadingData = currentConfig.syncReadingData,
@@ -561,6 +569,12 @@ private fun WebdavSyncContentSelector(
             onCheckedChange = { onContentChange(WebdavSyncContent.BOOK_FILES, it) }
         )
         WebdavSyncContentRow(
+            title = stringResource(R.string.webdav_sync_content_covers),
+            description = stringResource(R.string.webdav_sync_content_covers_description),
+            checked = config.syncBookCovers,
+            onCheckedChange = { onContentChange(WebdavSyncContent.BOOK_COVERS, it) }
+        )
+        WebdavSyncContentRow(
             title = stringResource(R.string.webdav_sync_content_profile_settings),
             description = stringResource(R.string.webdav_sync_content_profile_settings_description),
             checked = config.syncProfileAndSettings,
@@ -650,6 +664,59 @@ private fun WebdavSyncContentRow(
                 color = AppColors.TextSecondary
             )
         }
+    }
+}
+
+@Composable
+private fun WebdavHybridSyncCard(
+    isHybridActive: Boolean,
+    onApplyHybrid: () -> Unit,
+    onOpenLanSync: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = AppSpace.xs),
+        verticalArrangement = Arrangement.spacedBy(AppSpace.xs)
+    ) {
+        Text(
+            text = stringResource(R.string.webdav_hybrid_card_title),
+            fontSize = AppType.BodySmall,
+            fontWeight = FontWeight.SemiBold,
+            color = AppColors.TextPrimary
+        )
+        Text(
+            text = stringResource(R.string.webdav_hybrid_card_body),
+            fontSize = AppType.Caption,
+            color = AppColors.TextSecondary
+        )
+        if (isHybridActive) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = AppIcons.CheckCircle,
+                    contentDescription = null,
+                    tint = AppColors.Accent,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(Modifier.width(AppSpace.xs))
+                Text(
+                    text = stringResource(R.string.webdav_hybrid_active_badge),
+                    fontSize = AppType.Caption,
+                    color = AppColors.Accent
+                )
+            }
+        } else {
+            WebdavSecondaryButton(
+                label = stringResource(R.string.webdav_hybrid_apply_button),
+                icon = AppIcons.CheckCircle,
+                onClick = onApplyHybrid
+            )
+        }
+        WebdavSecondaryButton(
+            label = stringResource(R.string.webdav_open_lan_sync),
+            icon = AppIcons.ArrowsLeftRight,
+            onClick = onOpenLanSync
+        )
     }
 }
 

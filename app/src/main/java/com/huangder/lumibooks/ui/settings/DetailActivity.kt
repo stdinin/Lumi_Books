@@ -216,6 +216,9 @@ class DetailActivity : ComponentActivity() {
                                 requestLocalNetworkPermission,
                                 onOpenLogs = {
                                     startActivity(createIntent(this@DetailActivity, WEBDAV_LOGS_CATEGORY))
+                                },
+                                onOpenLanSync = {
+                                    startActivity(createIntent(this@DetailActivity, LAN_SYNC_CATEGORY))
                                 }
                             ) {
                                 startActivity(
@@ -223,6 +226,9 @@ class DetailActivity : ComponentActivity() {
                                         .putExtra("category", "webdav_config")
                                 )
                             }
+                        }
+                        LAN_SYNC_CATEGORY -> DetailPage(stringResource(R.string.title_lan_sync), onBack, targetSection) {
+                            LanSyncDetail(viewModel, requestLocalNetworkPermission)
                         }
                         "webdav_config" -> DetailPage(stringResource(R.string.title_webdav_configuration), onBack, targetSection) {
                             WebdavConfigurationDetail(

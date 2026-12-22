@@ -93,6 +93,7 @@ class SettingsViewModel @Inject constructor(
     private val webdavSyncManager: com.huangder.lumibooks.data.sync.WebdavSyncManager,
     private val webdavTokenStore: com.huangder.lumibooks.data.local.WebdavTokenStore,
     private val webdavAutoSyncScheduler: com.huangder.lumibooks.data.sync.WebdavAutoSyncScheduler,
+    private val lanSyncManager: com.huangder.lumibooks.data.sync.lan.LanSyncManager,
     private val floatingSubtitleOverlayController: FloatingSubtitleOverlayController,
     private val backupArchiveManager: BackupArchiveManager,
     internal val backupSchedule: com.huangder.lumibooks.data.backup.BackupSchedule,
@@ -1729,6 +1730,59 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             dataStoreManager.setWebdavSyncContent(content, enabled)
         }
+    }
+
+    val lanServerState: StateFlow<com.huangder.lumibooks.data.sync.lan.LanServerState>
+        get() = lanSyncManager.serverState
+    val lanSyncState: StateFlow<com.huangder.lumibooks.data.sync.lan.LanSyncState>
+        get() = lanSyncManager.syncState
+    val lanDiscoveredPeers: StateFlow<List<com.huangder.lumibooks.data.sync.lan.LanPeer>>
+        get() = lanSyncManager.discoveredPeers
+    val lanLastPeer: kotlinx.coroutines.flow.Flow<String>
+        get() = dataStoreManager.lanSyncLastPeer
+
+    fun applyHybridWebdavProfile() {
+        viewModelScope.launch {
+            val updated = _uiState.value.webdavConfig.forHybridLanBooksAndWebdavProgress()
+            dataStoreManager.saveWebdavConfig(updated)
+            withContext(Dispatchers.Main) {
+                Toast.makeText(context, R.string.webdav_hybrid_applied_toast, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    fun startLanServer() {
+        viewModelScope.launch { lanSyncManager.startServer() }
+    }
+
+    fun stopLanServer() {
+        viewModelScope.launch { lanSyncManager.stopServer() }
+    }
+
+    fun regenerateLanPin() {
+        viewModelScope.launch { lanSyncManager.regeneratePin() }
+    }
+
+    fun startLanDiscovery() {
+        lanSyncManager.startDiscovery()
+    }
+
+    fun stopLanDiscovery() {
+        lanSyncManager.stopDiscovery()
+    }
+
+    fun startLanSync(
+        host: String,
+        port: Int,
+        pin: String,
+        direction: com.huangder.lumibooks.data.sync.lan.LanSyncDirection,
+        triggerWebdavAfter: Boolean
+    ) {
+        lanSyncManager.launchSync(host, port, pin, direction, triggerWebdavAfter)
+    }
+
+    fun cancelLanSync() {
+        lanSyncManager.cancelSync()
     }
 
     fun syncWebdavNow() {
